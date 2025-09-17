@@ -30,3 +30,6 @@ PDF. Vous pouvez par exemple utiliser yUML (http://yuml.me) ou Mermaid (https://
 syntax/classDiagram.html) qui permettent entre autres de facilement concevoir des diagrammes de classes.
 Ces diagrammes doivent ˆetre int´egr´es dans votre README.
 - Technologies `a utiliser: Java 8 minimum, JUnit 5 (voir plus bas).
+
+SEANCE 1:
+    comprehension du sujet, reflexion sur la conception, depot git, gitignore
