@@ -26,6 +26,6 @@ public class ElectricBike extends Bike {
     @Override
     public double calculateBaseCost(int durationMinutes) {
         //On ne nous donne pas le calcul ??
-        return 0.0; 
+        return 0.0;
     }
 }

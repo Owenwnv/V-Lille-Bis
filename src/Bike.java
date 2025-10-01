@@ -13,6 +13,8 @@ public abstract class Bike {
     private final String id;
     private final String type;
     private final List<String> accessories;
+    private double price ;
+    private boolean rented;
 
     /**
      * Construit un nouveau vélo avec ses attributs.
@@ -21,10 +23,13 @@ public abstract class Bike {
      * @param accessories La liste des accessoires, peut être null.
      */
 
-    public Bike(String id, String type, List<String> accessories) {
+    public Bike(String id, String type, List<String> accessories, double price, boolean rented) {
         this.id = id;
         this.type = type;
         this.accessories = (accessories != null) ? accessories : new ArrayList<>();
+        this.price = price;
+        this.rented =  rented;
+    
     }
 
     /**
@@ -37,6 +42,20 @@ public abstract class Bike {
      */
 
     public abstract double calculateBaseCost(int durationMinutes);
+
+    /**
+     * Vérifie si le vélo est loué.
+     */
+    public boolean isRented() {
+        return rented;
+    }
+
+    /**
+     * Change l'état de location du vélo.
+     */
+    public void setRented(boolean rented) {
+        this.rented = rented;
+    }
 
     /**
      * Retourne le numéro de série unique du vélo.
