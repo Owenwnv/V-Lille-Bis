@@ -1,6 +1,6 @@
 package source.bike;
 
-public class ClassicBike extends Bike {
+public class ElectricBike extends Bike {
 private static final double PriceMinute = 0.05;
 
     public ElectricBike(String id){

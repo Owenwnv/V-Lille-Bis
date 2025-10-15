@@ -1,4 +1,4 @@
-package domain.rentable;
+package source.rentable;
 
 
 public interface Rentable {

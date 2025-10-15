@@ -1,5 +1,5 @@
 package source.bike;
-import source.rentable.Rentable;
+import rentable.Rentable;
 /**
  * Représente l'objet vélo.
  * Cette classe est abstraite et définit la structure de base commune à tous les types de vélos,
