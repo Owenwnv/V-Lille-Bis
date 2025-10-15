@@ -1,6 +1,7 @@
+package source.bike;
 import java.util.List;
 import java.util.ArrayList;
-
+import source.rentable.Rentable;
 /**
  * Représente l'objet vélo.
  * Cette classe est abstraite et définit la structure de base commune à tous les types de vélos,
@@ -8,10 +9,9 @@ import java.util.ArrayList;
  * Les classes concrètes doivent hériter de celle-ci pour implémenter la logique des tarifs .
  */
 
-public abstract class Bike {
+public abstract class Bike implements Rentable {
 
     private final String id;
-    private final String type;
     private final List<String> accessories;
     private double price ;
     private boolean rented;
