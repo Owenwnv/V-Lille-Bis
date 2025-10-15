@@ -45,3 +45,10 @@ Ces diagrammes doivent ˆetre int´egr´es dans votre README.
 
 SEANCE 1:
     comprehension du sujet, reflexion sur la conception, depot git, gitignore
+
+SEANCE 2:
+    programmation des premières classes de base comme bike etc...
+
+SEANCE 3: 
+    implémentation des décorateurs des vélos ici panier et bagages.
+
