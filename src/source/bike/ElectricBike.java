@@ -1,15 +1,10 @@
 package source.bike;
 
 public class ElectricBike extends Bike {
-private static final double PriceMinute = 0.05;
+private static final double PRICE = 3.00;
 
     public ElectricBike(String id){
-        super(id);
-    }
-
-    @Override
-    protected double baseRatePerMinute(){
-        return PriceMinute;
+        super(id,PRICE);
     }
 
     @Override
