@@ -1,10 +1,17 @@
+package source.accessory;
+
+import source.rentable.Rentable;
+
 public class Basket extends AccessoryDecorator {
+
+    private static final double EXTRA = 0.5;
 
     public Basket(Rentable odecorated){
         super(odecorated);
-        }
+    }
 
-    @Override protected double accessoryCost(int d){
-        return 0.01 * d;
-        }
+    @Override
+    protected double extraPrice() {
+        return EXTRA;
+    }
 }
