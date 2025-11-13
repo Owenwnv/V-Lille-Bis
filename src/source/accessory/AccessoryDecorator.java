@@ -1,3 +1,7 @@
+package source.accessory;
+
+import source.rentable.Rentable;
+
 public abstract class AccessoryDecorator implements Rentable {
 
     protected final Rentable odecorated;
@@ -6,22 +10,25 @@ public abstract class AccessoryDecorator implements Rentable {
         this.odecorated = odecorated;
         }
 
-    @Override public String getId(){
+    @Override
+    public String getId(){
         return odecorated.getId();
-        }
-
-    @Override public boolean isRented(){
-        return odecorated.isRented();
-        }
-
-    @Override public void setRented(boolean r){
-        odecorated.setRented(r);
-        }
+    }
 
     @Override
-    public double calculateCost(int durationMinutes){
-        return odecorated.calculateCost(durationMinutes) + accessoryCost(durationMinutes);
-        }
+    public boolean isRented(){
+        return odecorated.isRented();
+    }
 
-    protected abstract double accessoryCost(int durationMinutes);
+    @Override
+    public void setRented(boolean r){
+        odecorated.setRented(r);
+    }
+
+    @Override
+    public double getPrice() {
+        return inner.getPrice() + extraPrice();
+    }
+
+    protected abstract double extraPrice();
 }
