@@ -1,5 +1,8 @@
 package source.bike;
-import rentable.Rentable;
+
+import java.util.List;
+import java.util.ArrayList;
+import source.rentable.Rentable;
 /**
  * Représente l'objet vélo.
  * Cette classe est abstraite et définit la structure de base commune à tous les types de vélos,

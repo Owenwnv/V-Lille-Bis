@@ -2,15 +2,15 @@ package source.bike;
 
 
 public class ClassicBike extends Bike {
-private static final double PriceMinute = 0.05;
+    private static final double PriceMinute = 0.05;
 
     public ClassicBike(String id){
-        super(id);
+        super(id, "Classic", null, 0.0, false);
     }
 
     @Override
-    protected double baseRatePerMinute(){
-        return PriceMinute;
+    public double calculateBaseCost(int durationMinutes){
+        return PriceMinute * durationMinutes;
     }
 
     @Override
