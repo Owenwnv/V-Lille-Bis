@@ -1,9 +1,18 @@
+package source.accessory;
+
+import source.rentable.Rentable;
+
 public class LuggageRack extends AccessoryDecorator {
+
+    private static final double EXTRA = 0.6;
 
     public LuggageRack(Rentable odecorated){
         super(odecorated);
-        }
-    @Override protected double accessoryCost(int d){
-        return 0.008 * d;
-        }
+    }
+
+    @Override
+    protected double extraPrice() {
+        return EXTRA;
+    }
+    
 }
