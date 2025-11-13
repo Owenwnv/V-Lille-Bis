@@ -14,18 +14,18 @@ public abstract class Bike implements Rentable {
 
     private final String id;
     private boolean rented;
+    private final double basePrice;
 
     /**
      * Construit un nouveau vélo avec ses attributs.
      * @param id L'identifiant du vélo.
      */
 
-    public Bike(String id) {
+    protected Bike(String id, double basePrice) {
         this.id = id;
+        this.basePrice = basePrice;
+        this.rented = false;
     }
-
-    protected abstract double baseRatePerMinute();
-
     @Override
     public String getId(){
         return id; 
@@ -42,14 +42,7 @@ public abstract class Bike implements Rentable {
     }
 
     @Override
-    public double calculateCost(int durationMinutes){
-        return durationMinutes * baseRatePerMinute();
-    }
-
-    public String getStatus(){
-        if (rented){
-            return "RENTED";
-        }
-        return "AVAILABLE";
+    public double getPrice() {
+        return basePrice;
     }
 }
