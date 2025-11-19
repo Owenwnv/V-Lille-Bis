@@ -50,10 +50,6 @@ public class Station {
         int index = random.nextInt(bikes.size());
         Rentable chosen = bikes.get(index);
         double price = chosen.getPrice();
-
-        // verfier si le client a assez d'argent
-
-        //retirer l'argent au client 
         
         chosen.setRented(true);
         bikes.remove(index);

@@ -18,4 +18,15 @@ public class Client {
         return money;
     }
 
+    public boolean canPay(double amount) {
+        return money >= amount;
+    }
+
+    public void debit(double amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Le montant doit être positif.");
+        }
+        this.money -= amount;
+    }
+
 }
