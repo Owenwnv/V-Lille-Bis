@@ -1,22 +1,47 @@
 package app;
 
-import source.bike.ClassicBike;
-import source.bike.ElectricBike;
-import domain.rentable.Rentable;
+import source.station.Station;
+import source.client.Client;
+import source.rentable.Rentable;
+import source.bike.*;
+import source.accessory.*;
 
 public class Main {
     public static void main(String[] args) {
-        Rentable classic = new ClassicBike("10");
-        Rentable electric = new ElectricBike("12");
 
-        int duration = 30;
+        Station s1 = new Station("S1", 10);
 
-        System.out.println(classic.getDescription() + " (" + classic.getId() + ")");
-        System.out.println("Coût pour " + duration + " min : " + classic.calculateCost(duration) + " €");
+        Rentable c1 = new ClassicBike("C1");
+        Rentable e1 = new ElectricBike("E1");
 
-        System.out.println();
+        Rentable c2 = new Basket(new ClassicBike("C2"));
+        Rentable e2 = new LuggageRack(new ElectricBike("E2"));
 
-        System.out.println(electric.getDescription() + " (" + electric.getId() + ")");
-        System.out.println("Coût pour " + duration + " min : " + electric.calculateCost(duration) + " €");
+        // --- Ajout des vélos à la station ---
+        s1.addBike(c1);
+        s1.addBike(e1);
+        s1.addBike(c2);
+        s1.addBike(e2);
+
+        // --- Création des clients ---
+        Client alice = new Client("Alice", 10.0);
+        Client bob   = new Client("Bob",   3.5);
+
+        // --- Affichage de l'état initial ---
+        System.out.println("----- Avant location -----");
+        System.out.println("Station " + s1.getId() + " a " + s1.getBikeCount() + " vélos.");
+        System.out.println("Alice a " + alice.getMoney() + " €.");
+        System.out.println("Bob a " + bob.getMoney() + " €.");
+
+        // --- Tentatives de location ---
+        System.out.println("\n----- Locations -----");
+        s1.rentRandomBikeTo(alice);
+        s1.rentRandomBikeTo(bob);
+
+        // --- État final ---
+        System.out.println("\n----- Après location -----");
+        System.out.println("Station " + s1.getId() + " a " + s1.getBikeCount() + " vélos.");
+        System.out.println("Alice a " + alice.getMoney() + " €.");
+        System.out.println("Bob a " + bob.getMoney() + " €.");
     }
 }
