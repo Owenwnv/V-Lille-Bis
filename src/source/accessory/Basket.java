@@ -14,4 +14,9 @@ public class Basket extends AccessoryDecorator {
     protected double extraPrice() {
         return EXTRA;
     }
+
+    @Override
+    public String getDescription() {
+        return odecorated.getDescription() + " + Basket"; // <--- ici aussi
+    }
 }

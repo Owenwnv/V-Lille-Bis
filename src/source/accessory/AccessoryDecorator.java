@@ -27,7 +27,7 @@ public abstract class AccessoryDecorator implements Rentable {
 
     @Override
     public double getPrice() {
-        return inner.getPrice() + extraPrice();
+        return odecorated.getPrice() + extraPrice();
     }
 
     protected abstract double extraPrice();

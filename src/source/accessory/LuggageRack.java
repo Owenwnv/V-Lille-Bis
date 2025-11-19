@@ -15,4 +15,8 @@ public class LuggageRack extends AccessoryDecorator {
         return EXTRA;
     }
     
+    @Override
+    public String getDescription() {
+        return odecorated.getDescription() + " + Luggage Rack";  // <--- idem
+    }
 }
