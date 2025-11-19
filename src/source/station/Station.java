@@ -1,34 +1,65 @@
+package source.station;
+
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
+import source.rentable.Rentable;
+import source.client.Client;
 
+/**
+ * explication blablaaaa
+ */
 public class Station {
 
-    private String stationID; 
-    private ArrayList<Bike> bikes;
-    private static int minCapacity = 10;
-    private static int maxCapacity = 20;
-    private int capacity;
 
-    public Station(String stationID, ArrayList<Bike> bikes, int capacity) {
-    this.stationID = stationID;
-    this.bikes = new ArrayList<>(bikes);
-    this.capacity= capacity;
+    private final String id;
+    private final int capacity;
+    private final List<Rentable> bikes;
+    private final Random random = new Random();
+
+    public Station(String id, int capacity) {
+        this.id = id;
+        this.capacity = capacity;
+        this.bikes = new ArrayList<>();
     }
 
-    public boolean rent(Client client) {
-        if (!bikes.isEmpty()) {
-            Random rand = new Random();
-            int index = rand.nextInt(bikes.size());  // choisi un vélo au hasard
-            Bike rentedBike = bikes.remove(index);   // retire de la liste
-            
-            client.setHasRented(true);               // client a un vélo
-            System.out.printf("Le client a loué le vélo %s à la station %s%n", 
-                              rentedBike.getId(), stationID);
-            return true;
-        } else {
-            System.out.println("Désolé, nous n'avons plus de vélo.");
+    public String getId() {
+        return id;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public int getBikeCount() {
+        return bikes.size();
+    }
+
+    public void addBike(Rentable bike) {
+        bike.setRented(false);
+        bikes.add(bike);
+    }
+
+    public boolean rentRandomBikeTo(Client client) {
+        if (bikes.isEmpty()) {
             return false;
         }
+
+        int index = random.nextInt(bikes.size());
+        Rentable chosen = bikes.get(index);
+        double price = chosen.getPrice();
+
+        // verfier si le client a assez d'argent
+
+        //retirer l'argent au client 
+        
+        chosen.setRented(true);
+        bikes.remove(index);
+
+        System.out.println("Client " + client.getId() + " loue "
+                           + chosen.getDescription() + " (" + chosen.getId() + ") à la station "
+                           + id + " pour " + price + "€.");
+        return true;
     }
 }       
