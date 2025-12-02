@@ -75,6 +75,8 @@ public class Station {
 
         client.debit(price);
 
+        chosen.setRented(true);
+
         return true;
         
     }
