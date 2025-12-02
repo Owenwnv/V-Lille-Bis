@@ -50,23 +50,18 @@ public class Station {
             return false;
         }
 
-        int index = random.nextInt(bikes.size());
-        Rentable chosen = bikes.get(index);
-        double price = chosen.getPrice();
-
-        if (!client.canPay(price)) {
-            System.out.println("Client " + client.getId() + " n'a pas assez d'argent ("
-                               + client.getMoney() + "€) pour payer " + price + "€.");
-            return false;
+        // On filtre les vélos vraiment louables
+        List<Rentable> available = new ArrayList<>();
+        for (Rentable r : bikes) {
+            if (r instanceof Bike b) {
+                // On n’autorise qu’un vélo en état AVAILABLE
+                if (b.getState() == BikeState.AVAILABLE) {
+                    available.add(r);
+                }
+            }
         }
 
-        client.debit(price);
-        chosen.setRented(true);
-        bikes.remove(index);
-
-        System.out.println("Client " + client.getId() + " loue "
-                           + chosen.getDescription() + " (" + chosen.getId() + ") à la station "
-                           + id + " pour " + price + "€.");
         return true;
+        
     }
 }
