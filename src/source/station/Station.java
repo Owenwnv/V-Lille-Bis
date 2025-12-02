@@ -72,6 +72,9 @@ public class Station {
                                + client.getMoney() + " EUR) pour payer " + price + " EUR.");
             return false;
         }
+
+        client.debit(price);
+
         return true;
         
     }
