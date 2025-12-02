@@ -44,6 +44,13 @@ public class Station {
         return true;
     }
 
+    public Rentable removeOneBike() {
+        if (bikes.isEmpty()) {
+            return null;
+        }
+        return bikes.remove(bikes.size() - 1);
+    }
+
     public boolean rentRandomBikeTo(Client client) {
         if (bikes.isEmpty()) {
             System.out.println("Station " + id + " : aucun vélo disponible.");
