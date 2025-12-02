@@ -39,6 +39,9 @@ public abstract class Bike implements Rentable {
 
     @Override
     public void setRented(boolean rented){
+        if (state == BikeState.BROKEN || state == BikeState.STOLEN || state == BikeState.UNDER_REPAIR) {
+            return;
+        }
         this.state = rented ? BikeState.RENTED : BikeState.AVAILABLE;
     }
 
