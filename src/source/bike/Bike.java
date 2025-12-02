@@ -1,7 +1,5 @@
 package source.bike;
 
-import java.util.List;
-import java.util.ArrayList;
 import source.rentable.Rentable;
 /**
  * Représente l'objet vélo.
@@ -13,8 +11,11 @@ import source.rentable.Rentable;
 public abstract class Bike implements Rentable {
 
     private final String id;
-    private boolean rented;
     private final double basePrice;
+
+    private BikeState state = BikeState.AVAILABLE;
+
+    private int rentalCount = 0;
 
     /**
      * Construit un nouveau vélo avec ses attributs.
@@ -24,8 +25,8 @@ public abstract class Bike implements Rentable {
     protected Bike(String id, double basePrice) {
         this.id = id;
         this.basePrice = basePrice;
-        this.rented = false;
     }
+
     @Override
     public String getId(){
         return id; 
@@ -33,12 +34,12 @@ public abstract class Bike implements Rentable {
 
     @Override
     public boolean isRented(){
-        return rented;
+        return state == BikeState.RENTED;
     }
 
     @Override
     public void setRented(boolean rented){
-        this.rented = rented;
+        this.state = rented ? BikeState.RENTED : BikeState.AVAILABLE;
     }
 
     @Override
