@@ -6,6 +6,8 @@ import java.util.Random;
 
 import source.rentable.Rentable;
 import source.client.Client;
+import source.bike.Bike;
+import source.bike.BikeState;
 
 public class Station {
 
