@@ -64,6 +64,14 @@ public class Station {
             System.out.println("Station " + id + " : tous les vélos sont HS / volés / en réparation.");
             return false;
         }
+        Rentable chosen = available.get(random.nextInt(available.size()));
+        double price = chosen.getPrice();
+
+        if (!client.canPay(price)) {
+            System.out.println("Client " + client.getId() + " n'a pas assez d'argent ("
+                               + client.getMoney() + " EUR) pour payer " + price + " EUR.");
+            return false;
+        }
         return true;
         
     }
