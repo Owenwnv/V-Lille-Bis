@@ -50,11 +50,9 @@ public class Station {
             return false;
         }
 
-        // On filtre les vélos vraiment louables
         List<Rentable> available = new ArrayList<>();
         for (Rentable r : bikes) {
             if (r instanceof Bike b) {
-                // On n’autorise qu’un vélo en état AVAILABLE
                 if (b.getState() == BikeState.AVAILABLE) {
                     available.add(r);
                 }
@@ -62,7 +60,10 @@ public class Station {
                 available.add(r);
             }
         }
-
+        if (available.isEmpty()) {
+            System.out.println("Station " + id + " : tous les vélos sont HS / volés / en réparation.");
+            return false;
+        }
         return true;
         
     }
