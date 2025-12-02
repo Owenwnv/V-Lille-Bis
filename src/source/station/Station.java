@@ -13,6 +13,10 @@ public class Station {
     private final List<Rentable> bikes;
     private final Random random = new Random();
 
+    private int intervalsWithOneBike = 0;
+
+    private final List<StationObserver> observers = new ArrayList<>();
+
     public Station(String id, int capacity) {
         this.id = id;
         this.capacity = capacity;
@@ -31,6 +35,24 @@ public class Station {
         return bikes.size();
     }
 
+    public void addObserver(StationObserver observer) {
+        if (observer != null) {
+            observers.add(observer);
+        }
+    }
+
+    private void notifyBikeAdded(Rentable bike) {
+        for (StationObserver obs : observers) {
+            obs.onBikeAdded(this, bike);
+        }
+    }
+
+    private void notifyBikeRented(Rentable bike) {
+        for (StationObserver obs : observers) {
+            obs.onBikeRented(this, bike);
+        }
+    }
+
     public boolean addBike(Rentable bike) {
         if (bikes.size() >= capacity) {
             System.out.println("Station " + id + " pleine, impossible d'ajouter un vélo.");
@@ -38,6 +60,7 @@ public class Station {
         }
         bike.setRented(false);
         bikes.add(bike);
+        notifyBikeAdded(bike);
         return true;
     }
 
@@ -56,7 +79,8 @@ public class Station {
 
         List<Rentable> available = new ArrayList<>();
         for (Rentable r : bikes) {
-            if (r instanceof Bike b) {
+            if (r instanceof Bike) {
+                Bike b = (Bike) r;
                 if (b.getState() == BikeState.AVAILABLE) {
                     available.add(r);
                 }
@@ -90,8 +114,27 @@ public class Station {
         System.out.println("Client " + client.getId() + " loue "
                            + chosen.getDescription() + " (" + chosen.getId() + ") à la station "
                            + id + " pour " + price + " EUR.");
-
+        notifyBikeRented(chosen);
         return true;
-        
+    }
+     public void tick() {
+        int count = bikes.size();
+
+        if (count == 1) {
+            intervalsWithOneBike++;
+            if (intervalsWithOneBike >= 2) {
+                Rentable stolen = bikes.remove(0);
+                if (stolen instanceof Bike) {
+                    Bike b = (Bike) stolen;
+                    b.setState(BikeState.STOLEN);
+                }
+                System.out.println(">>> VOL : le vélo "
+                        + stolen.getId() + " a été volé à la station " + id
+                        + " (seul pendant 2 intervalles).");
+                intervalsWithOneBike = 0;
+            }
+        } else {
+            intervalsWithOneBike = 0;
+        }
     }
 }
