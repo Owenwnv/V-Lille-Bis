@@ -77,6 +77,10 @@ public class Station {
 
         chosen.setRented(true);
 
+        if (chosen instanceof Bike b) {
+            b.incrementRentalCount();
+        }
+
         return true;
         
     }
