@@ -81,6 +81,12 @@ public class Station {
             b.incrementRentalCount();
         }
 
+        bikes.remove(chosen);
+
+        System.out.println("Client " + client.getId() + " loue "
+                           + chosen.getDescription() + " (" + chosen.getId() + ") à la station "
+                           + id + " pour " + price + " EUR.");
+
         return true;
         
     }
