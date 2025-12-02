@@ -46,4 +46,24 @@ public abstract class Bike implements Rentable {
     public double getPrice() {
         return basePrice;
     }
+
+    public BikeState getState() {
+        return state;
+    }
+
+    public void setState(BikeState newState) {
+        this.state = newState;
+    }
+
+    public int getRentalCount() {
+        return rentalCount;
+    }
+
+    public void incrementRentalCount() {
+        rentalCount++;
+        if (rentalCount >= 3 && state != BikeState.STOLEN) {
+            state = BikeState.BROKEN;
+            System.out.println(">>> Le vélo " + id + " devient HS (cassé) !");
+        }
+    }
 }
