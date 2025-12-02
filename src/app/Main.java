@@ -43,5 +43,9 @@ public class Main {
         System.out.println("Station " + s1.getId() + " a " + s1.getBikeCount() + " vélos.");
         System.out.println("Alice a " + alice.getMoney() + " €.");
         System.out.println("Bob a " + bob.getMoney() + " €.");
+
+         System.out.println("\n //TEST ÉTAT DES VÉLOS// ");
+
+         
     }
 }
