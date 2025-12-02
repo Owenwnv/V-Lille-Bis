@@ -58,6 +58,8 @@ public class Station {
                 if (b.getState() == BikeState.AVAILABLE) {
                     available.add(r);
                 }
+            } else {
+                available.add(r);
             }
         }
 
