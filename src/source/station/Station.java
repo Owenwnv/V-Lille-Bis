@@ -1,13 +1,10 @@
 package source.station;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import source.rentable.Rentable;
 import source.client.Client;
-import source.bike.Bike;
-import source.bike.BikeState;
+import source.bike.*;
 
 public class Station {
 
