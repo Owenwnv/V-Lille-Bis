@@ -52,3 +52,4 @@ SEANCE 2:
 SEANCE 3: 
     implémentation des décorateurs des vélos ici panier et bagages.
 
+FAIRE LE COVERAge 
