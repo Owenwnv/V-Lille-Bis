@@ -53,3 +53,6 @@ SEANCE 3:
     implémentation des décorateurs des vélos ici panier et bagages.
 
 FAIRE LE COVERAge 
+
+
+rendu 31 decembre 23H59
