@@ -56,3 +56,5 @@ FAIRE LE COVERAge
 
 
 rendu 31 decembre 23H59
+
+un main, où on teste tout les cas du sujet ( vol ou pas, casser ou pas, reparation ou pas)
