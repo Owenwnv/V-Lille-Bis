@@ -8,11 +8,16 @@ public abstract class AccessoryDecorator implements Rentable {
 
     protected AccessoryDecorator(Rentable odecorated){
         this.odecorated = odecorated;
-        }
+    }
 
     @Override
     public String getId(){
         return odecorated.getId();
+    }
+
+    @Override
+    public String getDescription() {
+        return odecorated.getDescription();
     }
 
     @Override
@@ -28,6 +33,21 @@ public abstract class AccessoryDecorator implements Rentable {
     @Override
     public double getPrice() {
         return odecorated.getPrice() + extraPrice();
+    }
+
+    @Override
+    public boolean isAvailableForRent() {
+        return odecorated.isAvailableForRent();
+    }
+
+    @Override
+    public void onRented() {
+        odecorated.onRented();
+    }
+
+    @Override
+    public void onStolen() {
+        odecorated.onStolen();
     }
 
     protected abstract double extraPrice();
