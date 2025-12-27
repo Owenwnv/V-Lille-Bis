@@ -13,26 +13,30 @@ public class SimpleRedistributionStrategy implements RedistributionStrategy {
             return;
         }
 
-        Station fullest = stations.get(0);
-        Station emptiest = stations.get(0);
+        Station fullest = null;
+        Station emptiest = null;
 
         for (Station s : stations) {
-            if (s.getBikeCount() > fullest.getBikeCount()) {
+            if (fullest == null || s.getBikeCount() > fullest.getBikeCount()) {
                 fullest = s;
             }
-            if (s.getBikeCount() < emptiest.getBikeCount()) {
+            if (emptiest == null || s.getBikeCount() < emptiest.getBikeCount()) {
                 emptiest = s;
             }
         }
 
-        if (fullest == emptiest || fullest.getBikeCount() <= emptiest.getBikeCount()) {
+        if (fullest == null || emptiest == null || fullest == emptiest) {
+            return;
+        }
+        
+        Rentable toMove = fullest.removeOneAvailableBike();
+        if (toMove == null) {
+            System.out.println("REDISTRIBUTION : aucun vélo déplaçable depuis " + fullest.getId());
             return;
         }
 
-        Rentable moved = fullest.removeOneBike();
-        if (moved != null) {
-            emptiest.addBike(moved);
-            System.out.println("REDISTRIBUTION Vélo " + moved.getId() + " déplacé de " + fullest.getId() + " vers " + emptiest.getId());
-        }
+        emptiest.addBike(toMove);
+        System.out.println("REDISTRIBUTION Vélo " + toMove.getId()
+                + " déplacé de " + fullest.getId() + " vers " + emptiest.getId());
     }
 }

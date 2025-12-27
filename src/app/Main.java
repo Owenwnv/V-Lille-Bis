@@ -23,7 +23,7 @@ public class Main {
      * - création du système (centre, stations, stratégie)
      * - création de vélos et d'accessoires (Decorator)
      * - location avec contrôle de l'argent du client
-     * - vélo qui devient cassé après plusieurs locations
+     * - vélo qui devient cassé puis réparé
      * - détection de vol après deux intervalles
      * - redistribution avec une stratégie simple (Strategy).
      */
@@ -93,17 +93,18 @@ public class Main {
         System.out.println("S1 contient maintenant " + s1.getBikeCount() + " vélos.\n");
 
         // ============================================================
-        // SCENARIO 4 : Vélo qui devient cassé après plusieurs locations
+        // SCENARIO 4 : Vélo qui devient cassé puis réparé
         // ============================================================
-        System.out.println("SCENARIO 4 : Vélo qui devient cassé après plusieurs locations");
+        System.out.println("SCENARIO 4 : Vélo qui devient cassé après plusieurs locations puis est réparé");
         System.out.println("-> On loue plusieurs fois le même vélo pour atteindre le seuil de casse.");
-        System.out.println("-> On vérifie que son état passe à BROKEN et qu'il n'est plus louable.\n");
+        System.out.println("-> On vérifie que son état passe à BROKEN, puis qu'un réparateur le remet en service.\n");
 
         Station sCass = new Station("SCASS", 1);
         Bike veloFragile = new ClassicBike("T1");
         sCass.addBike(veloFragile);
         Client bob = new Client("Bob", 100.0);
 
+        // 3 locations : le vélo devient cassé
         for (int i = 1; i <= 3; i++) {
             System.out.println("Location n°" + i);
             sCass.rentRandomBikeTo(bob);
@@ -113,13 +114,29 @@ public class Main {
             System.out.println();
         }
 
-        System.out.println("État final du vélo T1 : " + veloFragile.getState());
+        System.out.println("État final du vélo T1 après 3 locations : " + veloFragile.getState());
         if (veloFragile.getState() == BikeState.BROKEN) {
             System.out.println("=> Le vélo est bien cassé après plusieurs locations.\n");
         }
 
         System.out.println("Tentative de relouer un vélo cassé :");
         sCass.rentRandomBikeTo(bob);
+        System.out.println();
+
+        // Maintenant on montre la réparation sur un intervalle de temps
+        System.out.println("On laisse passer un intervalle de temps pour que le réparateur intervienne...");
+        sCass.tick(); // le vélo passe de BROKEN à UNDER_REPAIR
+        System.out.println("État du vélo T1 après 1 intervalle : " + veloFragile.getState());
+        System.out.println();
+
+        System.out.println("On laisse passer un deuxième intervalle de temps pour terminer le contrôle...");
+        sCass.tick(); // le vélo passe de UNDER_REPAIR à AVAILABLE
+        System.out.println("État du vélo T1 après 2 intervalles : " + veloFragile.getState());
+        System.out.println();
+
+        System.out.println("Tentative de relouer le vélo après réparation :");
+        sCass.rentRandomBikeTo(bob);
+        System.out.println("État du vélo T1 après nouvelle location : " + veloFragile.getState());
         System.out.println();
 
         // ============================================================
