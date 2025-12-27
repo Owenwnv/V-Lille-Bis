@@ -50,5 +50,9 @@ public abstract class AccessoryDecorator implements Rentable {
         odecorated.onStolen();
     }
 
+    public void onTimeIntervalPassed() {
+        odecorated.onTimeIntervalPassed();
+    }
+    
     protected abstract double extraPrice();
 }
