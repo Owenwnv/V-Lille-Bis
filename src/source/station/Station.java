@@ -3,8 +3,9 @@ package source.station;
 import java.util.*;
 
 import source.rentable.Rentable;
+import source.bike.Bike;
+import source.bike.BikeState;
 import source.client.Client;
-import source.bike.*;
 
 public class Station {
 
@@ -79,12 +80,7 @@ public class Station {
 
         List<Rentable> available = new ArrayList<>();
         for (Rentable r : bikes) {
-            if (r instanceof Bike) {
-                Bike b = (Bike) r;
-                if (b.getState() == BikeState.AVAILABLE) {
-                    available.add(r);
-                }
-            } else {
+            if (r.isAvailableForRent()) {
                 available.add(r);
             }
         }
@@ -105,9 +101,7 @@ public class Station {
 
         chosen.setRented(true);
 
-        if (chosen instanceof Bike b) {
-            b.incrementRentalCount();
-        }
+        chosen.onRented();
 
         bikes.remove(chosen);
 
@@ -117,23 +111,22 @@ public class Station {
         notifyBikeRented(chosen);
         return true;
     }
-     public void tick() {
+
+    public void tick() {
         int count = bikes.size();
 
         if (count == 1) {
             intervalsWithOneBike++;
             if (intervalsWithOneBike >= 2) {
                 Rentable stolen = bikes.remove(0);
-                if (stolen instanceof Bike) {
-                    Bike b = (Bike) stolen;
-                    b.setState(BikeState.STOLEN);
-                }
+                stolen.onStolen();
                 System.out.println(">>> VOL : le vélo "
                         + stolen.getId() + " a été volé à la station " + id
                         + " (seul pendant 2 intervalles).");
                 intervalsWithOneBike = 0;
             }
-        } else {
+        }
+        else{
             intervalsWithOneBike = 0;
         }
     }
