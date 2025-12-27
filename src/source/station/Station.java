@@ -99,14 +99,15 @@ public class Station {
 
         chosen.setRented(true);
 
-        chosen.onRented();
 
-        bikes.remove(chosen);
 
         System.out.println("Client " + client.getId() + " loue "
                            + chosen.getDescription() + " (" + chosen.getId() + ") à la station "
                            + id + " pour " + price + " EUR.");
         notifyBikeRented(chosen);
+        chosen.onRented();
+
+        bikes.remove(chosen);
         return true;
     }
 
