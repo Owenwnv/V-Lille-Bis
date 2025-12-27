@@ -1,6 +1,5 @@
 package source.station;
 
-import source.station.Station;
 import source.rentable.Rentable;
 
 public interface StationObserver {
