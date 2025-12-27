@@ -70,6 +70,17 @@ public class Station {
         return bikes.remove(bikes.size() - 1);
     }
 
+    public Rentable removeOneAvailableBike() {
+        for (int i = bikes.size() - 1; i >= 0; i--) {
+            Rentable r = bikes.get(i);
+            if (r.isAvailableForRent()) {
+                bikes.remove(i);
+                return r;
+            }
+        }
+        return null;
+    }
+
     public boolean rentRandomBikeTo(Client client) {
         if (bikes.isEmpty()) {
             System.out.println("Station " + id + " : aucun vélo disponible.");
@@ -112,20 +123,31 @@ public class Station {
     }
 
     public void tick() {
-        int count = bikes.size();
+        for (Rentable r : bikes) {
+            r.onTimeIntervalPassed();
+        }
 
-        if (count == 1) {
+        int availableCount = 0;
+        Rentable lastAvailable = null;
+        for (Rentable r : bikes) {
+            if (r.isAvailableForRent()) {
+                availableCount++;
+                lastAvailable = r;
+            }
+        }
+
+        if (availableCount == 1) {
             intervalsWithOneBike++;
-            if (intervalsWithOneBike >= 2) {
-                Rentable stolen = bikes.remove(0);
+            if (intervalsWithOneBike >= 2 && lastAvailable != null) {
+                Rentable stolen = lastAvailable;
+                bikes.remove(stolen);
                 stolen.onStolen();
                 System.out.println(">>> VOL : le vélo "
                         + stolen.getId() + " a été volé à la station " + id
                         + " (seul pendant 2 intervalles).");
                 intervalsWithOneBike = 0;
             }
-        }
-        else{
+        } else {
             intervalsWithOneBike = 0;
         }
     }
