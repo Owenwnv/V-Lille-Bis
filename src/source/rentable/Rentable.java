@@ -8,4 +8,14 @@ public interface Rentable {
     void setRented(boolean rented);
 
     double getPrice();
+
+    default boolean isAvailableForRent() {
+        return !isRented();
+    }
+    
+    default void onRented() {
+    }
+
+    default void onStolen() {
+    }
 }
