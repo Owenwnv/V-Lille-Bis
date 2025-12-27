@@ -58,3 +58,20 @@ FAIRE LE COVERAge
 rendu 31 decembre 23H59
 
 un main, où on teste tout les cas du sujet ( vol ou pas, casser ou pas, reparation ou pas)
+
+
+
+
+
+
+
+
+
+compilation:
+javac -cp src -d classes $(Get-ChildItem -Recurse -Filter *.java | Where-Object { $_.FullName -notmatch "test" } | % { $_.FullName })
+
+
+
+
+execution:
+java -cp classes app.Main
