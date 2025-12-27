@@ -35,4 +35,7 @@ public interface Rentable {
      */
     default void onStolen() {
     }
+
+    default void onTimeIntervalPassed(){
+    }
 }
