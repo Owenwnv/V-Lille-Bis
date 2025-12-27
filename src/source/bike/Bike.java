@@ -20,6 +20,7 @@ public abstract class Bike implements Rentable {
     /**
      * Construit un nouveau vélo avec ses attributs.
      * @param id L'identifiant du vélo.
+     * @param basePrice Le prix de base de la location pour ce vélo.
      */
 
     protected Bike(String id, double basePrice) {
@@ -68,5 +69,20 @@ public abstract class Bike implements Rentable {
             state = BikeState.BROKEN;
             System.out.println(">>> Le vélo " + id + " devient HS (cassé) !");
         }
+    }
+
+    @Override
+    public boolean isAvailableForRent() {
+        return state == BikeState.AVAILABLE;
+    }
+
+    @Override
+    public void onRented() {
+        incrementRentalCount();
+    }
+
+    @Override
+    public void onStolen() {
+        this.state = BikeState.STOLEN;
     }
 }
