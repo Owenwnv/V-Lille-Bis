@@ -85,4 +85,17 @@ public abstract class Bike implements Rentable {
     public void onStolen() {
         this.state = BikeState.STOLEN;
     }
+
+    @Override
+    public void onTimeIntervalPassed(){
+        if(state == BikeState.BROKEN){
+            state = BikeState.UNDER_REPAIR;
+            System.out.println(">>>Un réparateur contrôle le vélo" + id + " pendant cet intervalle.");
+        }
+        else if (state== BikeState.UNDER_REPAIR){
+            state= BikeState.AVAILABLE;
+            rentalCount = 0;
+            System.out.println(">>> Le contrôle du vélo " + id + " est terminé, le vélo " + id + " est de nouveau disponible.");
+        }
+    }
 }
