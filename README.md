@@ -1,10 +1,12 @@
 # Projet COO – Système de Location de Vélos type V'Lille
 
 ## 1. Équipe
+
 - **KASSA BEGHDOUCHE Abderazak**
 - **WANAVERBECQUE Owen**
 
 ## 2. Sujet du projet
+
 Ce projet consiste à concevoir et implémenter un logiciel simulant un système de location de vélos inspiré du service V’Lille.  
 L’application gère un réseau de stations, la location, l’usure des vélos, les réparations, les vols et la redistribution du parc selon l’état du réseau et la fréquentation.
 
@@ -37,10 +39,14 @@ Les transitions sont gérées via `onRented()`, `onTimeIntervalPassed()` et `onS
 Tous les objets louables implémentent `Rentable`, permettant une utilisation uniforme sans test de type.
 
 ## 6. HowTo : compilation, exécution, documentation, jar et tests
+
 Toutes les commandes suivantes sont à exécuter à la racine du projet.
 
-**compilation:** 
+**compilation:**
 make build
 
-**exécution:** 
+**exécution:**
 make run
+
+**exécution des tests:**
+make test

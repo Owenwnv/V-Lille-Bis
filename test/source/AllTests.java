@@ -7,6 +7,7 @@ import source.accessory.BasketTest;
 import source.accessory.LuggageRackTest;
 import source.bike.ClassicBikeTest;
 import source.bike.ElectricBikeTest;
+import source.client.ClientTest;
 
 public class AllTests {
     public static void main(String[] args) {
@@ -14,7 +15,8 @@ public class AllTests {
             BasketTest.class,
             LuggageRackTest.class,
             ClassicBikeTest.class,
-            ElectricBikeTest.class
+            ElectricBikeTest.class,
+            ClientTest.class
         };
 
         System.out.println("--- DÉMARRAGE DES TESTS UNITAIRES ---\n");
