@@ -35,6 +35,9 @@ L’implémentation actuelle (`SimpleRedistributionStrategy`) peut être remplac
 Un vélo évolue entre différents états (`AVAILABLE`, `RENTED`, `BROKEN`, `UNDER_REPAIR`, `STOLEN`).  
 Les transitions sont gérées via `onRented()`, `onTimeIntervalPassed()` et `onStolen()`.
 
+**Singleton :**
+Le `ControlCenter` est implémenté en tant que Singleton pour garantir un point d'accès unique et centralisé à la gestion de l'ensemble du réseau de stations.
+
 **Polymorphisme:**  
 Tous les objets louables implémentent `Rentable`, permettant une utilisation uniforme sans test de type.
 
