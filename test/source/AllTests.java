@@ -10,6 +10,7 @@ import source.bike.ElectricBikeTest;
 import source.client.ClientTest;
 import source.control.ControlCenterTest;
 import source.station.StationTest;
+import source.strategy.SimpleRedistributionStrategyTest;
 
 public class AllTests {
     public static void main(String[] args) {
@@ -20,7 +21,8 @@ public class AllTests {
             ElectricBikeTest.class,
             ClientTest.class,
             ControlCenterTest.class,
-            StationTest.class
+            StationTest.class,
+            SimpleRedistributionStrategyTest.class
         };
 
         System.out.println("--- DÉMARRAGE DES TESTS UNITAIRES ---\n");
