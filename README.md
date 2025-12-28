@@ -38,7 +38,7 @@ Les transitions sont gérées via `onRented()`, `onTimeIntervalPassed()` et `onS
 **Polymorphisme:**  
 Tous les objets louables implémentent `Rentable`, permettant une utilisation uniforme sans test de type.
 
-## 6. HowTo : compilation, exécution, documentation, jar et tests
+## 5. HowTo : compilation, exécution, documentation, jar et tests
 
 Toutes les commandes suivantes sont à exécuter à la racine du projet.
 
