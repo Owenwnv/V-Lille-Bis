@@ -51,8 +51,8 @@ Toutes les commandes suivantes sont à exécuter à la racine du projet.
 **Exécution des tests:**
 `make test`
 
-**Génération de la javadoc**
+**Génération de la javadoc:**
 `make doc`
 
-**Nettoyage**
+**Nettoyage:**
 `make clean`
