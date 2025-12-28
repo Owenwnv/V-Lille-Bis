@@ -42,8 +42,9 @@ doc:
 #  Tests (JUnit)
 # -----------------------------
 test:
-	javac -cp "$(SRC_DIR):$(JUNIT):$(HAMCREST)" -d $(OUT_TEST) $$(find $(TEST_DIR) -name "*.java")
-	java -cp "$(OUT_TEST):$(JUNIT):$(HAMCREST)" org.junit.runner.JUnitCore NomDeLaClasseDeTest
+	@mkdir -p $(OUT_TEST)
+	javac -cp "$(OUT_DIR):$(JUNIT):$(HAMCREST)" -d $(OUT_TEST) $$(find $(TEST_DIR) -name "*.java")
+	java -cp "$(OUT_DIR):$(OUT_TEST):$(JUNIT):$(HAMCREST)" source.AllTests
 
 # -----------------------------
 #  Création du .jar exécutable
