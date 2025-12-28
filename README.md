@@ -42,11 +42,17 @@ Tous les objets louables implémentent `Rentable`, permettant une utilisation un
 
 Toutes les commandes suivantes sont à exécuter à la racine du projet.
 
-**compilation:**
-make build
+**Compilation:**
+`make build`
 
-**exécution:**
-make run
+**Exécution:**
+`make run`
 
-**exécution des tests:**
-make test
+**Exécution des tests:**
+`make test`
+
+**Génération de la javadoc**
+`make doc`
+
+**Nettoyage**
+`make clean`
