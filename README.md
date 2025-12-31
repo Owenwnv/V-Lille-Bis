@@ -15,6 +15,8 @@ L’application gère un réseau de stations, la location, l’usure des vélos,
 Lien UML :  
 https://lucid.app/lucidchart/1f97918c-2d3a-49a9-adfe-883b3c58b372/edit?viewport_loc=-6507%2C-2065%2C12505%2C4621%2C0_0&invitationId=inv_8d353267-9cd3-47a7-9d2e-07d1c684c26e
 
+[PDF UML](/UML.pdf)
+
 ## 4. Architecture et Design Patterns
 
 Ce projet met en œuvre plusieurs design patterns afin de garantir une structure cohérente, maintenable et extensible.
