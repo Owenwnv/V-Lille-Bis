@@ -5,10 +5,12 @@
 - **KASSA BEGHDOUCHE Abderazak**
 - **WANAVERBECQUE Owen**
 
+
 ## 2. Sujet du projet
 
 Ce projet consiste à concevoir et implémenter un logiciel simulant un système de location de vélos inspiré du service V’Lille.  
 L’application gère un réseau de stations, la location, l’usure des vélos, les réparations, les vols et la redistribution du parc selon l’état du réseau et la fréquentation.
+
 
 ## 3. Schéma d’architecture (UML)
 
@@ -17,9 +19,11 @@ https://lucid.app/lucidchart/1f97918c-2d3a-49a9-adfe-883b3c58b372/edit?viewport_
 
 [PDF UML](/UML.pdf)
 
+
 ## 4. Architecture et Design Patterns
 
 Ce projet met en œuvre plusieurs design patterns afin de garantir une structure cohérente, maintenable et extensible.
+
 
 **Decorator :**  
 Ajout d’accessoires aux vélos (`Basket`, `LuggageRack`) sans modifier les classes existantes.  
@@ -42,6 +46,7 @@ Le `ControlCenter` est implémenté en tant que Singleton pour garantir un point
 
 **Polymorphisme:**  
 Tous les objets louables implémentent `Rentable`, permettant une utilisation uniforme sans test de type.
+
 
 ## 5. HowTo : compilation, exécution, documentation, jar et tests
 
