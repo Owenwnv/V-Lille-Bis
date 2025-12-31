@@ -5,6 +5,15 @@ import java.util.*;
 import source.rentable.Rentable;
 import source.client.Client;
 
+/**
+ * Représente une station de vélos du réseau.
+ * Une station possède une capacité maximale et une liste de vélos
+ * (disponibles, loués, cassés, volés, etc.). 
+ * <p>
+ * Elle gère également une logique métier de vol : lorsqu'un seul vélo
+ * reste disponible pendant plusieurs intervalles de temps consécutifs,
+ * ce vélo est considéré comme volé.
+ */
 public class Station {
 
     private final String id;
@@ -16,24 +25,52 @@ public class Station {
 
     private final List<StationObserver> observers = new ArrayList<>();
 
+    /**
+     * Crée une nouvelle station de vélos.
+     *
+     * @param id       identifiant unique de la station
+     * @param capacity capacité maximale de la station (nombre de vélos)
+     */
     public Station(String id, int capacity) {
         this.id = id;
         this.capacity = capacity;
         this.bikes = new ArrayList<>();
     }
 
+    /**
+     * Retourne l'identifiant de la station.
+     *
+     * @return l'identifiant de la station
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Retourne la capacité maximale de la station.
+     *
+     * @return le nombre maximal de vélos que la station peut contenir
+     */
     public int getCapacity() {
         return capacity;
     }
 
+    /**
+     * Retourne le nombre de vélos actuellement présents dans la station,
+     * quel que soit leur état (disponible, loué, cassé, etc.).
+     *
+     * @return le nombre courant de vélos dans la station
+     */
     public int getBikeCount() {
         return bikes.size();
     }
 
+    /**
+     * Ajoute un observateur qui sera notifié lorsqu'un vélo est ajouté
+     * ou loué dans cette station.
+     *
+     * @param observer l'observateur à enregistrer
+     */
     public void addObserver(StationObserver observer) {
         if (observer != null) {
             observers.add(observer);
@@ -52,6 +89,13 @@ public class Station {
         }
     }
 
+    /**
+     * Tente d'ajouter un vélo dans la station.
+     *
+     * @param bike le vélo à ajouter
+     * @return {@code true} si le vélo a été ajouté,
+     *         {@code false} si la station est déjà pleine
+     */
     public boolean addBike(Rentable bike) {
         if (bikes.size() >= capacity) {
             System.out.println("Station " + id + " pleine, impossible d'ajouter un vélo.");
@@ -63,6 +107,12 @@ public class Station {
         return true;
     }
 
+    /**
+     * Retire arbitrairement un vélo de la station (le dernier de la liste)
+     * et le retourne.
+     *
+     * @return le vélo retiré, ou {@code null} si la station est vide
+     */
     public Rentable removeOneBike() {
         if (bikes.isEmpty()) {
             return null;
@@ -70,6 +120,14 @@ public class Station {
         return bikes.remove(bikes.size() - 1);
     }
 
+
+    /**
+     * Retire et retourne un vélo encore louable (disponible pour la location).
+     * Les vélos volés, cassés ou en réparation ne sont pas éligibles.
+     *
+     * @return un vélo disponible retiré de la station,
+     *         ou {@code null} si aucun vélo n'est disponible pour la location
+     */
     public Rentable removeOneAvailableBike() {
         for (int i = bikes.size() - 1; i >= 0; i--) {
             Rentable r = bikes.get(i);
@@ -81,6 +139,20 @@ public class Station {
         return null;
     }
 
+    /**
+     * Tente de louer un vélo disponible de manière aléatoire à un client.
+     * <ul>
+     *   <li>choisit un vélo parmi ceux disponibles pour la location ;</li>
+     *   <li>vérifie que le client peut payer le prix de location ;</li>
+     *   <li>débite le client, marque le vélo comme loué, notifie les observateurs ;</li>
+     *   <li>retire le vélo de la station en cas de succès.</li>
+     * </ul>
+     *
+     * @param client le client souhaitant louer un vélo
+     * @return {@code true} si la location a réussi,
+     *         {@code false} si aucun vélo n'est disponible ou si le client
+     *         ne dispose pas de fonds suffisants
+     */
     public boolean rentRandomBikeTo(Client client) {
         if (bikes.isEmpty()) {
             System.out.println("Station " + id + " : aucun vélo disponible.");
@@ -122,6 +194,15 @@ public class Station {
         return true;
     }
 
+    /**
+     * Simule l'écoulement d'un intervalle de temps pour la station.
+     * <ul>
+     *   <li>notifie chaque vélo présent via {@code onTimeIntervalPassed()};</li>
+     *   <li>compte le nombre de vélos encore louables ;</li>
+     *   <li>si un seul vélo reste disponible pendant plusieurs intervalles
+     *       consécutifs, ce vélo est marqué comme volé et retiré de la station.</li>
+     * </ul>
+     */
     public void tick() {
         for (Rentable r : bikes) {
             r.onTimeIntervalPassed();

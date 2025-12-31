@@ -51,18 +51,37 @@ public abstract class Bike implements Rentable {
         return basePrice;
     }
 
+    /**
+     * Retourne l'état courant du vélo (disponible, loué, cassé, etc.).
+     *
+     * @return l'état du vélo
+     */
     public BikeState getState() {
         return state;
     }
 
+    /**
+     * Modifie l'état courant du vélo.
+     *
+     * @param newState le nouvel état à appliquer
+     */
     public void setState(BikeState newState) {
         this.state = newState;
     }
 
+    /**
+     * Retourne le nombre de locations effectuées depuis la dernière réparation.
+     *
+     * @return le compteur de locations du vélo
+     */
     public int getRentalCount() {
         return rentalCount;
     }
 
+    /**
+     * Incrémente le compteur de locations et marque le vélo comme cassé
+     * si le nombre maximal de locations autorisées est dépassé.
+     */
     public void incrementRentalCount() {
         rentalCount++;
         if (rentalCount >= 3 && state != BikeState.STOLEN) {
@@ -71,6 +90,12 @@ public abstract class Bike implements Rentable {
         }
     }
 
+    /**
+     * Indique si le vélo est disponible pour une nouvelle location.
+     *
+     * @return {@code true} si l'état du vélo est {@code AVAILABLE},
+     *         {@code false} sinon
+     */
     @Override
     public boolean isAvailableForRent() {
         return state == BikeState.AVAILABLE;
@@ -86,6 +111,14 @@ public abstract class Bike implements Rentable {
         this.state = BikeState.STOLEN;
     }
 
+    /**
+     * Réagit à l'écoulement d'un intervalle de temps :
+     * <ul>
+     *   <li>si le vélo est cassé, il passe en réparation ;</li>
+     *   <li>si le vélo était en réparation, il redevient disponible
+     *       et son compteur de locations est réinitialisé.</li>
+     * </ul>
+     */
     @Override
     public void onTimeIntervalPassed(){
         if(state == BikeState.BROKEN){
